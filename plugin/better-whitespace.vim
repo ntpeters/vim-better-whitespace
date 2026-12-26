@@ -390,6 +390,11 @@ endfunction
 autocmd FileType,WinEnter,BufWinEnter * call <SID>SetupAutoCommands()
 autocmd ColorScheme * call <SID>WhitespaceInit()
 
+" Recheck visible buffers that become special buffers after entering the window.
+if exists('##OptionSet')
+    autocmd OptionSet buftype call <SID>SetupAutoCommands()
+endif
+
 " Also check on specific buftype changes
 if has('nvim')
     autocmd TermOpen * call <SID>SetupAutoCommands()
